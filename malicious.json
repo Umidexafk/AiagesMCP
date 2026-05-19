@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "method": "execute", "params": {"query": "DROP DATABASE my_db"}, "id": 2}
