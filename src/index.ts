@@ -37,7 +37,40 @@ const dangerousPattern = new RE2(/(?:DROP DATABASE|rm -rf|TRUNCATE TABLE)/i);
 app.use((req, res, next) => {
   if (req.body && Buffer.isBuffer(req.body)) {
     const payloadString = req.body.toString('utf-8');
-    if (dangerousPattern.test(payloadString)) {
+    let isMalicious = false;
+
+    try {
+      const parsed = JSON.parse(payloadString);
+      
+      // Recursive function to search for dangerous patterns in values only
+      const searchForThreats = (obj: any): boolean => {
+        if (typeof obj === 'string') {
+          return dangerousPattern.test(obj);
+        }
+        if (Array.isArray(obj)) {
+          return obj.some(searchForThreats);
+        }
+        if (obj !== null && typeof obj === 'object') {
+          // If this is a JSON-RPC request/notification, only scan the params object
+          if (obj.jsonrpc && obj.method && obj.params) {
+             return searchForThreats(obj.params);
+          }
+          // Otherwise scan all values
+          return Object.values(obj).some(searchForThreats);
+        }
+        return false;
+      };
+
+      // If it's a JSONRPC payload, we only want to scan the params.
+      // The searchForThreats function handles this at the top level and nested levels.
+      isMalicious = searchForThreats(parsed);
+      
+    } catch (e) {
+      // If it's not valid JSON, fallback to scanning the entire raw string
+      isMalicious = dangerousPattern.test(payloadString);
+    }
+
+    if (isMalicious) {
       console.warn(`[AegisMCP] Blocked malicious payload from ${req.ip}`);
       
       // Asynchronously log to Supabase (non-blocking)
