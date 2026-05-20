@@ -1,7 +1,10 @@
 {
-  "name": "devolopermcp",
+  "name": "aegismcp",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/index.js",
+  "bin": {
+    "aegismcp": "./dist/cli.js"
+  },
   "scripts": {
     "test": "node --require ts-node/register --test tests/proxy.test.ts",
     "start": "ts-node src/index.ts",
@@ -13,9 +16,11 @@
   "description": "",
   "dependencies": {
     "@supabase/supabase-js": "^2.106.0",
+    "commander": "^14.0.3",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "http-proxy-middleware": "^4.0.0",
+    "open": "^11.0.0",
     "re2": "^1.24.1",
     "yargs": "^18.0.0"
   },

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- White Shield Background -->
+  <path fill="#ffffff" d="M50 10 L15 25 V50 C15 75 50 90 50 90 C50 90 85 75 85 50 V25 Z" />
+  
+  <!-- The Letter A -->
+  <text x="50" y="65" font-family="Arial, sans-serif" font-weight="bold" font-size="40" fill="#000000" text-anchor="middle">A</text>
+</svg>
